@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+
+  .dark body,
+  html.dark body {
+    background-color: #0f1117;
+    color: #e6e8ee;
+  }
+}
+
+/* Crisp KaTeX typography balanced with Chinese text */
+.katex {
+  font-size: 1.04em;
+  line-height: 1.3;
+  text-rendering: auto;
+}
+
+.katex-inline .katex {
+  font-size: 1.02em;
+}
+
+.katex-block .katex-display {
+  margin: 0.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2rem 0.25rem;
+}
+
+.katex-display {
+  margin: 0.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Ensure KaTeX inherits dark mode foreground cleanly */
+.dark .katex {
+  color: #f1f5f9;
+}
+
+button.bg-cobalt .katex,
+button.bg-vermilion .katex {
+  color: #ffffff;
+}
+
+/* Custom clean scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.48);
+}
+
+/* SVG transitions */
+.automaton-node {
+  transition: fill 220ms ease, stroke 220ms ease, filter 220ms ease;
+}
+.automaton-edge {
+  transition: stroke 220ms ease, stroke-width 220ms ease, opacity 220ms ease;
+}
